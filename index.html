@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MWEHEHEHE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+        }
+
+        body {
+            background: linear-gradient(135deg, #3a0a28, #8d174b, #d94f91);
+            color: #fff7fb;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .floating-decoration {
+            position: fixed;
+            top: -10vh;
+            z-index: 50;
+            pointer-events: none;
+            user-select: none;
+            animation: float-down linear infinite;
+            opacity: 0.75;
+            filter: drop-shadow(0 0 6px rgba(255, 169, 210, 0.8));
+        }
+
+        @keyframes float-down {
+            0% {
+                transform: translate3d(0, -10vh, 0) rotate(0deg);
+            }
+            100% {
+                transform: translate3d(var(--drift), 115vh, 0) rotate(360deg);
+            }
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(74, 7, 43, 0.78);
+            padding: 15px;
+            text-align: center;
+            z-index: 100;
+        }
+
+        nav button {
+            font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+            color: #ffc1dd;
+            background: transparent;
+            border: 0;
+            margin: 0 20px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        nav button:hover {
+            color: #ffffff;
+            text-shadow: 0 0 10px #ff75b5;
+        }
+
+        .page {
+            min-height: 100vh;
+            padding-top: 80px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px;
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .page.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #greeting {
+            background: linear-gradient(135deg, #5a123b, #bd3077, #f28ab9);
+        }
+
+        #letter {
+            background: linear-gradient(135deg, #7d1451, #c93880, #f5a8ca);
+        }
+
+        #fireworks-page {
+            position: relative;
+            background: linear-gradient(135deg, #250619, #6e0f47, #b82a72);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+            font-weight: 400;
+            font-size: 4rem;
+            color: #fff0f7;
+            text-shadow: 0 0 20px #ff66ad;
+            margin-bottom: 20px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 15px #ff66ad; }
+            to { text-shadow: 0 0 40px #ffffff; }
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+            font-size: 1.5rem;
+            color: #fff0f7;
+            max-width: 700px;
+            margin-bottom: 40px;
+        }
+
+        .scroll-button {
+            padding: 10px 22px;
+            border: 1px solid rgba(255, 205, 228, 0.65);
+            border-radius: 999px;
+            background: rgba(74, 7, 43, 0.5);
+            color: #fff0f7;
+            font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+            font-size: 1.25rem;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .scroll-button:hover {
+            background: rgba(74, 7, 43, 0.85);
+            transform: translateY(-3px);
+            box-shadow: 0 0 18px rgba(255, 102, 173, 0.45);
+        }
+
+        .letter-box {
+            font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+            background: rgba(255, 225, 239, 0.14);
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 750px;
+            border: 1px solid rgba(255, 205, 228, 0.35);
+            box-shadow: 0 0 25px rgba(255, 102, 173, 0.35);
+            backdrop-filter: blur(8px);
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .letter-box.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .letter-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .letter-box p:first-child {
+            font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+            font-size: 1.6rem;
+            color: #ffd4e6;
+        }
+
+        .letter-box p.signature {
+            white-space: pre-line;
+        }
+
+        .letter-box p.typing::after {
+            content: '|';
+            margin-left: 2px;
+            color: #ffd4e6;
+            animation: typing-cursor 0.7s steps(1) infinite;
+        }
+
+        @keyframes typing-cursor {
+            0%, 45% { opacity: 1; }
+            46%, 100% { opacity: 0; }
+        }
+
+        canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .firework-text {
+            position: relative;
+            z-index: 10;
+        }
+
+        .music-toggle {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 150;
+            padding: 10px 15px;
+            border: 1px solid rgba(255, 205, 228, 0.65);
+            border-radius: 999px;
+            background: rgba(74, 7, 43, 0.88);
+            color: #fff0f7;
+            font-family: 'Dancing Script', 'Segoe Script', 'Brush Script MT', cursive;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 102, 173, 0.35);
+        }
+
+        @media (max-width: 700px) {
+            h1 { font-size: 2.5rem; }
+            nav button { margin: 0 10px; font-size: 15px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .letter-box {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            .page {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="backgroundMusic" preload="auto" loop autoplay>
+        <source src="wave%20to%20earth%20-%20love.%20%28Official%20Lyric%20Video%29.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicToggle" class="music-toggle" type="button" aria-label="Play background music">♫ Play music</button>
+    <div id="floatingDecorations" aria-hidden="true"></div>
+    <nav>
+        <button type="button" data-target="greeting">Main</button>
+        <button type="button" data-target="letter">Letter</button>
+        <button type="button" data-target="fireworks-page">Fireworks Here</button>
+    </nav>
+
+    <!-- GREETING PAGE -->
+    <section id="greeting" class="page">
+        <h1>Happy New Year, Love! </h1>
+        <p class="subtitle"> May your year be filled with beautiful moments and more memories with me. Mahal na mahal kita!</p>
+        <button class="scroll-button" type="button" data-target="letter">Read Letter</button>
+    </section>
+
+    <!-- LETTER PAGE -->
+    <section id="letter" class="page">
+        <h1>For my One and Only</h1>
+        <div class="letter-box">
+            <p>Mi Bebe,</p>
+            <p>
+                Happy New Year, Mahal ko! Almost 7 months na tayo, sobrang bilis ng panahon 'di ba? Parang last July lang nagkakahiyaan pa tayo mag interact sa isa't isa, tingnan mo tayo ngayon, ang dami na nating napagdaanan. I can live like this forever, with our endless landian and biruan. 
+            </p>
+            <p>Thank you for making my 2026 bearable. Nang hindi dahil sayo, wala ako rito. Hindi ako yung 'better' na taong kaharap ng mga tao ngayon. You made me realized stuff, nag iba sakin lahat. The way I act, the way I speak, and even yung takbo ng mindset ko. From being close-minded to an open-minded peep. I learned so much sa rs natin. From our smallest tampuhan to our bigger aways. 
+                I think na hindi talaga lagi rason ang pagbitaw after all. 
+            </p>
+            <p> Sayo ko natamo lahat ng love na siniseek ko na akala ko ang hirap hirap ibigay para saakin. Akala ko sobrang hirap ko mahalin, but ginawa mo yun ng flawless, na parang ang dali lang. Inintindi mo ako, pinapakinggan mo ako, at ni kailanman hindi ka sumuko sa kung anong flaws meron ako.
+            </p>
+            <p> Thank you for making me feel loved and seen. Wala ikaw idea gaano kalaki naging impact mo sakin. I'm vv happy kasi andito ka, merong ikaw.
+                At yun ang dahilan bakit patuloy at patuloy kitang minamahal. Kamahal mahal ang lalaking kagaya mo. I loved you for who you are. At patuloy kong ipapamalas sayo yung love na yon.
+                I hope na naiibigay ko sayo yung love na deserve mo. I hope na this year, magpatuloy pa tayo mag grow aat mas piliin natin ang isa't isa sa araw araw.
+            </p>
+            <p>
+                For this coming year, tbh I don't wish for everything to be perfect. But, I hope we learn to be more kinder to ourselves, to appreciate all even the smallest blessings na matatanggap natin, and to keep chasing our dreams.  May we grow, heal, love deeper, and create more memories. I hope this year brings you endless joy, love and success. This year, I hope na universe will grant you all the happiness and love you deserve. Thank you for being part of my 2026 babyyy! Let's spend anotha year para mag ipon ng iba't iba pang memories.
+            </p>
+            <p class="signature" style="text-align: right; margin-top: 30px;">With love,<br>—Klowwiie </p>
+        </div>
+    </section>
+
+    <!-- FIREWORKS DISPLAY PAGE -->
+    <section id="fireworks-page" class="page">
+        <canvas id="fireworksCanvas"></canvas>
+        <div class="firework-text">
+            <h1> Enjoy the Fireworks, Mahal! </h1>
+            <p class="subtitle"> Since tgt tayo nanonood ng fireworks, virtual muna ngayon:))
+            <br><br> Click anywhere on the screen to launch fireworks!</p>
+        </div>
+    </section>
+
+    <script>
+        const decorationContainer = document.getElementById('floatingDecorations');
+        const decorationSymbols = ['♥', '♡', '✦', '★', '✧', '🎉', '🥂'];
+
+        function createFloatingDecoration(index) {
+            const element = document.createElement('span');
+            element.className = 'floating-decoration';
+            element.textContent = decorationSymbols[index % decorationSymbols.length];
+            element.style.left = `${Math.random() * 100}vw`;
+            element.style.fontSize = `${14 + Math.random() * 22}px`;
+            element.style.color = index % 3 === 0 ? '#ffd6e8' : index % 3 === 1 ? '#ff75b5' : '#ffd700';
+            element.style.animationDuration = `${8 + Math.random() * 10}s`;
+            element.style.animationDelay = `${-Math.random() * 18}s`;
+            element.style.setProperty('--drift', `${-70 + Math.random() * 140}px`);
+            decorationContainer.appendChild(element);
+        }
+
+        for (let i = 0; i < 24; i++) {
+            createFloatingDecoration(i);
+        }
+
+        const backgroundMusic = document.getElementById('backgroundMusic');
+        const musicToggle = document.getElementById('musicToggle');
+        let firstInteractionEnabled = false;
+
+        function updateMusicButton() {
+            const isPlaying = !backgroundMusic.paused;
+            musicToggle.textContent = isPlaying ? '❚❚ Pause music' : '♫ Play music';
+            musicToggle.setAttribute('aria-label', isPlaying ? 'Pause background music' : 'Play background music');
+        }
+
+        function removeFirstInteractionFallback() {
+            document.removeEventListener('pointerdown', startMusicOnFirstInteraction);
+            document.removeEventListener('keydown', startMusicOnFirstInteraction);
+            firstInteractionEnabled = false;
+        }
+
+        function startMusicOnFirstInteraction(event) {
+            if (event.target.closest('#musicToggle')) return;
+            removeFirstInteractionFallback();
+            startMusic();
+        }
+
+        function enableFirstInteractionFallback() {
+            if (firstInteractionEnabled) return;
+            firstInteractionEnabled = true;
+            document.addEventListener('pointerdown', startMusicOnFirstInteraction);
+            document.addEventListener('keydown', startMusicOnFirstInteraction);
+        }
+
+        async function startMusic() {
+            try {
+                await backgroundMusic.play();
+                removeFirstInteractionFallback();
+                updateMusicButton();
+            } catch (error) {
+                if (error.name === 'NotAllowedError') {
+                    console.info('The browser blocked autoplay. Music will start after the first interaction.');
+                    enableFirstInteractionFallback();
+                } else {
+                    console.error('Could not play the background music.', error);
+                }
+                updateMusicButton();
+            }
+        }
+
+        musicToggle.addEventListener('click', () => {
+            if (backgroundMusic.paused) {
+                startMusic();
+            } else {
+                backgroundMusic.pause();
+            }
+        });
+        backgroundMusic.addEventListener('play', updateMusicButton);
+        backgroundMusic.addEventListener('pause', updateMusicButton);
+        backgroundMusic.addEventListener('error', () => {
+            console.error('The background music file could not be loaded.', backgroundMusic.error);
+        });
+
+        startMusic();
+
+        const letterBox = document.querySelector('.letter-box');
+        const letterParagraphs = Array.from(letterBox.querySelectorAll('p'));
+        const originalLetterTexts = letterParagraphs.map((paragraph, index) => {
+            if (paragraph.classList.contains('signature')) {
+                const signatureCopy = paragraph.cloneNode(true);
+                signatureCopy.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
+                return signatureCopy.textContent.trim();
+            }
+            return paragraph.textContent.trim().replace(/\s+/g, ' ');
+        });
+        let typingGeneration = 0;
+        let typingActive = false;
+
+        const wait = (milliseconds) => new Promise(resolve => setTimeout(resolve, milliseconds));
+
+        async function typeLetter(generation) {
+            letterParagraphs.forEach(paragraph => {
+                paragraph.textContent = '';
+                paragraph.classList.remove('typing');
+            });
+
+            for (let paragraphIndex = 0; paragraphIndex < letterParagraphs.length; paragraphIndex++) {
+                if (generation !== typingGeneration) return;
+                const paragraph = letterParagraphs[paragraphIndex];
+                const text = originalLetterTexts[paragraphIndex];
+                paragraph.classList.add('typing');
+
+                for (let characterIndex = 0; characterIndex < text.length; characterIndex++) {
+                    if (generation !== typingGeneration) return;
+                    paragraph.textContent += text[characterIndex];
+                    await wait(text[characterIndex] === ' ' ? 8 : 18);
+                }
+
+                paragraph.classList.remove('typing');
+                await wait(350);
+            }
+            if (generation === typingGeneration) typingActive = false;
+        }
+
+        function replayLetter() {
+            if (typingActive) return;
+            typingActive = true;
+            typingGeneration++;
+            const generation = typingGeneration;
+            letterBox.classList.add('is-visible');
+            typeLetter(generation);
+        }
+
+        const letterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    replayLetter();
+                } else {
+                    typingGeneration++;
+                    typingActive = false;
+                    letterBox.classList.remove('is-visible');
+                    letterParagraphs.forEach(paragraph => paragraph.classList.remove('typing'));
+                }
+            });
+        }, { threshold: 0.15 });
+
+        letterObserver.observe(letterBox);
+
+        const letterHeading = document.querySelector('#letter h1');
+        const letterHeadingObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) replayLetter();
+            });
+        }, { threshold: 0.5 });
+
+        letterHeadingObserver.observe(letterHeading);
+
+        const pageSections = document.querySelectorAll('.page');
+        const pageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                entry.target.classList.toggle('is-visible', entry.isIntersecting);
+            });
+        }, { threshold: 0.25 });
+
+        pageSections.forEach(section => pageObserver.observe(section));
+
+        document.querySelectorAll('[data-target]').forEach(button => {
+            button.addEventListener('click', () => {
+                const target = document.getElementById(button.dataset.target);
+                if (!target) return;
+                target.classList.add('is-visible');
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                history.replaceState(null, '', `#${target.id}`);
+                if (target.id === 'letter') {
+                    window.setTimeout(replayLetter, 50);
+                }
+            });
+        });
+
+        function startLetterFromHash() {
+            if (window.location.hash === '#letter') {
+                window.setTimeout(replayLetter, 50);
+            }
+        }
+
+        window.addEventListener('hashchange', startLetterFromHash);
+        startLetterFromHash();
+
+        const canvas = document.getElementById('fireworksCanvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        const colors = ['#ff2f92', '#ff67b4', '#ff90c9', '#ffb8dc', '#e83e8c', '#ffffff', '#ffd5e8'];
+        let particles = [];
+
+        class Particle {
+            constructor(x, y, color, speed, angle, gravity) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                this.speed = speed;
+                this.angle = angle;
+                this.gravity = gravity;
+                this.alpha = 1;
+            }
+
+            update() {
+                this.speed *= 0.98;
+                this.x += Math.cos(this.angle) * this.speed;
+                this.y += Math.sin(this.angle) * this.speed + this.gravity;
+                this.alpha -= 0.015;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.alpha;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function createFirework(x, y) {
+            const count = 100;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            for (let i = 0; i < count; i++) {
+                const angle = (i / count) * Math.PI * 2;
+                const speed = Math.random() * 4 + 2;
+                particles.push(new Particle(x, y, color, speed, angle, 0.05));
+            }
+        }
+
+        canvas.addEventListener('click', (e) => {
+            createFirework(e.clientX, e.clientY);
+        });
+
+        function animate() {
+            ctx.fillStyle = 'rgba(83, 10, 52, 0.15)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            particles = particles.filter(p => p.alpha > 0);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        // Auto random fireworks every few seconds
+        setInterval(() => {
+            const randomX = Math.random() * canvas.width;
+            const randomY = Math.random() * canvas.height / 2;
+            createFirework(randomX, randomY);
+        }, 2500);
+    </script>
+</body>
+</html>
