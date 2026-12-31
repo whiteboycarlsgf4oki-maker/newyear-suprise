@@ -451,7 +451,7 @@
             entries.forEach(entry => {
                 entry.target.classList.toggle('is-visible', entry.isIntersecting);
             });
-        }, { threshold: 0.25 });
+        }, { threshold: 0.05 });
 
         pageSections.forEach(section => pageObserver.observe(section));
 
